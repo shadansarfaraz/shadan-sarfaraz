@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadan Sarfaraz | Data Analyst</title>
+    <meta name="description" content="Shadan Sarfaraz - Data Analyst | SQL, Python, Tableau, Power BI | Airline & Defense Analytics">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Embedded CSS -->
+    <style>
+        /* ========== RESET & BASE ========== */
+        * {margin:0; padding:0; box-sizing:border-box;}
+        body {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height:1.6; background:#f4f7fa; color:#1a1a1a;}
+        a {text-decoration:none; color:inherit;}
+        h1,h2,h3,h4,h5,h6 {font-weight:600;}
+        ul {list-style:none;}
+
+        /* ========== NAVBAR ========== */
+        .navbar {position:fixed; width:100%; background:#0b3d91; color:white; z-index:1000;}
+        .nav-container {display:flex; justify-content:space-between; align-items:center; padding:0.8rem 2rem;}
+        .site-logo a {font-size:1.5rem; font-weight:bold; color:white;}
+        .nav-links {display:flex; gap:1.5rem;}
+        .nav-links li a {color:white; font-weight:500; transition:0.3s;}
+        .nav-links li a:hover {color:#ffd700;}
+        .menu-toggle {display:none; background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;}
+
+        /* ========== HERO SECTION ========== */
+        .hero-section {padding:6rem 2rem 4rem 2rem; text-align:center; background:linear-gradient(to right, #0b3d91, #1a75ff); color:white;}
+        .hero-section .highlight-name {color:#ffd700;}
+        .hero-section h1.tagline {font-size:2rem; margin:1rem 0;}
+        .hero-section p.intro-paragraph {max-width:700px; margin:0 auto 1.5rem auto; font-size:1.05rem; line-height:1.5;}
+        .hero-buttons {display:flex; justify-content:center; gap:1rem;}
+        .btn {padding:0.7rem 1.5rem; border-radius:6px; font-weight:600; transition:0.3s; cursor:pointer;}
+        .btn.primary {background:#ffd700; color:#0b3d91;}
+        .btn.primary:hover {background:#e6c200;}
+        .btn.secondary {background:white; color:#0b3d91; border:1px solid #ffd700;}
+        .btn.secondary:hover {background:#ffd700; color:white;}
+
+        /* ========== SECTIONS ========== */
+        section {padding:4rem 2rem;}
+        .section-title {font-size:1.8rem; margin-bottom:2rem; color:#0b3d91; border-left:4px solid #ffd700; padding-left:0.5rem;}
+
+        /* ========== ABOUT SECTION ========== */
+        .about-content {display:flex; gap:2rem; flex-wrap:wrap; align-items:center;}
+        .about-text {flex:1 1 500px;}
+        .about-text p, .about-text ul {margin-bottom:1rem;}
+        .about-text .tech-stack p {margin-bottom:0.5rem;}
+        .about-image-container {flex:1 1 300px; text-align:center;}
+        .about-image-container img {width:250px; border-radius:50%; border:3px solid #ffd700;}
+
+        /* ========== EXPERIENCE & PROJECTS ========== */
+        .experience-list-container, .projects-grid {margin-bottom:3rem;}
+        .job-title {font-size:1.3rem; color:#0b3d91; margin-bottom:0.2rem;}
+        .project-name {font-size:1.2rem; color:#0b3d91; margin-bottom:0.2rem;}
+        .company-name {color:#1a1a1a; font-weight:500;}
+        .duration {font-style:italic; font-size:0.95rem; color:#555;}
+        .job-description, .projects-grid ul {margin-top:0.5rem;}
+        .job-description li {margin-bottom:0.7rem; line-height:1.4;}
+        .tech-stack-used {font-size:0.9rem; color:#0b3d91; margin-top:0.5rem;}
+
+        /* Projects Grid */
+        .projects-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem;}
+        .project-card {background:white; border-radius:10px; padding:1.5rem; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:0.3s;}
+        .project-card:hover {transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.15);}
+        .github-icon {float:right; font-size:1.2rem; color:#0b3d91;}
+        .project-description {margin-top:0.5rem; line-height:1.4; font-size:0.95rem;}
+        .project-impact {font-size:0.9rem; color:#555; margin-top:0.5rem;}
+
+        /* Certifications */
+        .certifications-list li {background:white; padding:1rem 1.2rem; border-left:4px solid #ffd700; border-radius:6px; margin-bottom:1rem;}
+        .certifications-list h3 {color:#0b3d91;}
+        .cert-status {font-style:italic; font-weight:400; font-size:0.85rem; margin-left:0.3rem;}
+        .cert-org, .cert-desc {font-size:0.9rem; color:#333;}
+
+        /* ========== FOOTER ========== */
+        .main-footer {text-align:center; padding:2rem; background:#0b3d91; color:white;}
+        .main-footer p {margin:0.3rem 0;}
+
+        /* ========== RESPONSIVE ========== */
+        @media(max-width:768px){
+            .about-content {flex-direction:column;}
+            .menu-toggle {display:block;}
+            #main-nav, #social-nav {display:none; flex-direction:column; background:#0b3d91; padding:1rem; border-radius:6px; margin-top:1rem;}
+            #main-nav.active, #social-nav.active {display:flex;}
+            .nav-links li {margin-bottom:0.5rem;}
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <nav class="nav-container">
+        <div class="site-logo"><a href="#home">Shadan Sarfaraz</a></div>
+        <button class="menu-toggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+        <div class="nav-links-wrapper">
+            <ul class="nav-links left-links" id="main-nav">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+            </ul>
+            <ul class="nav-links right-links" id="social-nav">
+                <li><a href="https://www.linkedin.com/in/shadantech" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                <li><a href="https://github.com/shadantech" target="_blank" title="GitHub"><i class="fab fa-github"></i></a></li>
+                <li><a href="https://substack.com/@shadantech" target="_blank" title="Writing"><i class="fa-solid fa-pen"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero-section">
+    <p class="greeting-text">Hello, I’m <span class="highlight-name">Shadan Sarfaraz</span>.</p>
+    <h1 class="tagline">Data Analyst delivering actionable insights at the intersection of data, aviation, and business.</h1>
+    <p class="intro-paragraph">
+        I am a Data Analyst Intern at AI Variant with experience analyzing large-scale airline and market datasets, building KPI-driven dashboards, and delivering data-backed recommendations to stakeholders.
+    </p>
+    <div class="hero-buttons">
+        <a href="#projects" class="btn primary">View Projects</a>
+        <a href="#" class="btn secondary">Download Resume</a>
+    </div>
+</section>
+
+<hr />
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+    <h2 class="section-title">/ about</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <p>I am a Data Analyst Intern at AI Variant, specializing in airline operations and market analytics. I combine SQL, Python, Excel, and BI tools to deliver insights that drive business decisions.</p>
+            <p>Pursuing Data Analytics Certification from IIT Jammu, enhancing my technical and strategic data skills. Passionate about turning raw data into actionable intelligence for aviation, defense, and finance.</p>
+            <ul class="about-highlights">
+                <li>Analyzed 110K+ airline records and market datasets</li>
+                <li>Built executive dashboards in Tableau, Power BI, and Excel</li>
+                <li>Designed KPIs and visualizations to inform operational decisions</li>
+            </ul>
+            <p class="tech-heading">Technologies & skills</p>
+            <div class="tech-stack">
+                <p><b>Programming & Querying:</b> Python, SQL</p>
+                <p><b>Analytics & Data:</b> Pandas, NumPy, Excel</p>
+                <p><b>Visualization:</b> Tableau, Power BI</p>
+                <p><b>Databases:</b> MySQL, Snowflake</p>
+                <p><b>Core Strengths:</b> KPI Design, Data Storytelling, Prompt Engineering</p>
+            </div>
+        </div>
+        <div class="about-image-container">
+            <img src="image.jpeg" alt="Shadan Sarfaraz profile image">
+        </div>
+    </div>
+</section>
+
+<hr />
+
+<!-- EXPERIENCE -->
+<section id="experience" class="experience-section">
+    <h2 class="section-title">/ experience</h2>
+
+    <!-- High Cloud Airlines -->
+    <div class="experience-list-container">
+        <h3 class="job-title">Data Analyst Intern <span class="company-name">@ AI Variant</span></h3>
+        <p class="project-name">High Cloud Airlines Analytics</p>
+        <p class="duration">Sep 2025 – Nov 2025</p>
+        <ul class="job-description">
+            <li>Analyzed 110K+ flight and passenger records using MySQL to compute KPIs like Load Factor, Completion Rate, and Route Profitability.</li>
+            <li>Built Excel dashboards to track trends by routes, airports, and time periods.</li>
+            <li>Developed Tableau & Power BI dashboards to surface passenger demand, seasonality, and route insights.</li>
+            <li>Identified top 20% of routes contributing 60%+ of passenger volume for operational optimization.</li>
+            <li>Recommended actions to improve flight schedules, seat utilization, and revenue performance.</li>
+        </ul>
+        <p class="tech-stack-used">MySQL · Excel · Tableau · Power BI · DAX · KPI Analysis · Data Visualization</p>
+    </div>
+
+    <!-- Stock Market Analytics -->
+    <div class="experience-list-container">
+        <h3 class="job-title">Data Analyst Intern <span class="company-name">@ AI Variant</span></h3>
+        <p class="project-name">Stock Market Analytics</p>
+        <p class="duration">Dec 2025 – Present</p>
+        <ul class="job-description">
+            <li>Building three interactive Excel dashboards (Market Overview, Trading Activity, Portfolio P&L) analyzing 6 months of trading & market data.</li>
+            <li>Tracking KPIs: ~4.17B market cap, ~25K avg daily volume, 88% trade win rate, 239 closed trades, ~13% portfolio return.</li>
+            <li>Designed trader/portfolio P&L, win–loss, and buy–sell views to reduce ad-hoc reporting by ~30%.</li>
+            <li>Implemented PivotTables, Pivot Charts, and slicers for refreshable drill-down analysis.</li>
+            <li>Applied advanced Excel (Power Query, formulas, conditional formatting) to automate data cleaning and aggregation.</li>
+        </ul>
+        <p class="tech-stack-used">Excel · Power Query · PivotTables · Data Modeling · KPI Tracking · Dashboard Automation</p>
+    </div>
+</section>
+
+<hr />
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+    <h2 class="section-title">/ projects</h2>
+    <div class="projects-grid">
+        <!-- HighCloud Airline -->
+        <div class="project-card">
+            <a href="https://github.com/shadantech/HighCloud-Airline" target="_blank" class="github-icon"><i class="fab fa-github"></i></a>
+            <h3 class="project-name">HighCloud Airline Analytics</h3>
+            <p class="project-description">Analyzed passenger trends, route efficiency, and operational KPIs from 110K+ records to optimize airline operations.</p>
+            <p class="project-impact">• KPI Design • Route Profitability • Executive Dashboards</p>
+            <p class="tech-stack-used">MySQL · Excel · Tableau · Power BI · DAX</p>
+        </div>
+        <!-- Fraud Detection -->
+        <div class="project-card">
+            <a href="https://github.com/shadantech/Fraud_Detection_Project" target="_blank" class="github-icon"><i class="fab fa-github"></i></a>
+            <h3 class="project-name">Credit Card Fraud Detection</h3>
+            <p class="project-description">Machine learning pipeline detecting rare fraudulent transactions in Python with emphasis on precision & recall.</p>
+            <p class="project-impact">• Data Preprocessing • Feature Engineering • Model Evaluation</p>
+            <p class="tech-stack-used">Python · Pandas · NumPy · Scikit-learn · TensorFlow</p>
+        </div>
+        <!-- AeroSpace Airlines -->
+        <div class="project-card">
+            <a href="https://github.com/shadantech/AeroSpace_Airlines" target="_blank" class="github-icon"><i class="fab fa-github"></i></a>
+            <h3 class="project-name">AeroSpace Airlines Dashboard</h3>
+            <p class="project-description">Tableau dashboard for airline operations, performance, and customer segmentation.</p>
+            <p class="project-impact">• LOD Expressions • Parameters • Business KPIs</p>
+            <p class="tech-stack-used">Tableau · Calculated Fields · LOD</p>
+        </div>
+        <!-- NumPy Projects -->
+        <div class="project-card">
+            <a href="https://github.com/shadantech/NumPy-Projects" target="_blank" class="github-icon"><i class="fab fa-github"></i></a>
+            <h3 class="project-name">NumPy Applied Projects</h3>
+            <p class="project-description">Hands-on NumPy projects focused on array operations, broadcasting, and efficient computation.</p>
+            <p class="project-impact">• Vectorization • Performance Optimization</p>
+            <p class="tech-stack-used">Python · NumPy</p>
+        </div>
+    </div>
+</section>
+
+<hr />
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="certifications-section">
+    <h2 class="section-title">/ certifications</h2>
+    <ul class="certifications-list">
+        <li>
+            <h3>Professional Certificate in Data Analytics <span class="cert-status">(Ongoing)</span></h3>
+            <p class="cert-org">IIT Jammu</p>
+            <p class="cert-desc">Advanced SQL, statistics, data visualization, and business case studies.</p>
+        </li>
+        <li>
+            <h3>Google Advanced Data Analytics</h3>
+            <p class="cert-org">Google · Coursera</p>
+            <p class="cert-desc">Advanced analytics, statistical modeling, regression, and Python-driven insights.</p>
+        </li>
+        <li>
+            <h3>Data Analytics Job Simulation</h3>
+            <p class="cert-org">Deloitte Australia · Forage</p>
+            <p class="cert-desc">Hands-on simulation covering data analysis, insight generation, and business communication.</p>
+        </li>
+    </ul>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <p>Designed & built by Shadan Sarfaraz</p>
+    <p>📧 shadansarfaraz@gmail.com</p>
+    <p>© 2025 All rights reserved.</p>
+</footer>
+
+<!-- SCRIPT FOR MENU TOGGLE -->
+<script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const socialNav = document.getElementById('social-nav');
+    const allLinks = document.querySelectorAll('.nav-links a');
+
+    const toggleMenu = () => {
+        mainNav.classList.toggle('active');
+        socialNav.classList.toggle('active');
+        const icon = menuToggle.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    };
+
+    menuToggle.addEventListener('click', toggleMenu);
+    allLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if(mainNav.classList.contains('active')) toggleMenu();
+        });
+    });
+</script>
+
+</body>
+</html>
